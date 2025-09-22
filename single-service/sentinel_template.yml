@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  ${SENTINEL_SERVICE_NAME}:
+    image: bladex/sentinel-dashboard:${SENTINEL_IMAGE_VERSION}
+    container_name: ${SENTINEL_CONTAINER_NAME}
+    restart: ${SENTINEL_RESTART_STRATEGY}
+    ports:
+      - "${SENTINEL_PORT}:8858"
+    environment:
+      - JAVA_OPTS=-Dserver.port=8858 -Dcsp.sentinel.dashboard.server=localhost:8858
+      - AUTH_USERNAME=${SENTINEL_USERNAME}
+      - AUTH_PASSWORD=${SENTINEL_PASSWORD}
+    volumes:
+      - ${SENTINEL_DATA_PATH}:/root/logs/csp
+    networks:
+      - ${NETWORK_NAME}
+
+networks:
+  ${NETWORK_NAME}:
+    driver: bridge

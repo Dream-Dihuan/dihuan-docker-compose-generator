@@ -1,0 +1,31 @@
+# ===================================
+# RabbitMQ 服务基本信息
+# ===================================
+RABBITMQ_SERVICE_NAME=dihuan-online-judge-system-rabbitmq
+RABBITMQ_CONTAINER_NAME=dihuan-online-judge-system-rabbitmq
+RABBITMQ_IMAGE_VERSION=3.12-management
+RABBITMQ_RESTART_STRATEGY=unless-stopped
+RABBITMQ_HOSTNAME=rabbitmq-host
+
+# ===================================
+# 认证信息
+# ===================================
+RABBITMQ_USERNAME=dihuan
+RABBITMQ_PASSWORD=dihuan
+
+# ===================================
+# 端口配置
+# ===================================
+RABBITMQ_AMQP_PORT=5672
+RABBITMQ_MANAGEMENT_PORT=15672
+
+# ===================================
+# 数据与日志路径
+# ===================================
+RABBITMQ_DATA_PATH=./rabbitmq/data
+RABBITMQ_LOGS_PATH=./rabbitmq/logs
+
+# ===================================
+# 网络配置
+# ===================================
+NETWORK_NAME=dihuan-online-judge-system-network

@@ -1,0 +1,27 @@
+# rabbitmq_template.yml
+# 由 ${RABBITMQ_SERVICE_NAME} 模板生成
+# 请勿手动修改
+
+version: '3.8'
+
+services:
+  ${RABBITMQ_SERVICE_NAME}:
+    image: rabbitmq:${RABBITMQ_IMAGE_VERSION}
+    container_name: ${RABBITMQ_CONTAINER_NAME}
+    hostname: ${RABBITMQ_HOSTNAME}
+    restart: ${RABBITMQ_RESTART_STRATEGY}
+    ports:
+      - "${RABBITMQ_AMQP_PORT}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - ${RABBITMQ_DATA_PATH}:/var/lib/rabbitmq
+      - ${RABBITMQ_LOGS_PATH}:/var/log/rabbitmq
+    networks:
+      - ${NETWORK_NAME}
+
+networks:
+  ${NETWORK_NAME}:
+    driver: bridge

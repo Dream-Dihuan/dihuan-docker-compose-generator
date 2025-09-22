@@ -1,0 +1,39 @@
+# mysql_template.yml
+# 由 ${MYSQL_SERVICE_NAME} 模板生成
+# 请勿手动修改
+
+version: '3.8'
+
+services:
+  ${MYSQL_SERVICE_NAME}:
+    image: mysql:${MYSQL_IMAGE_VERSION}
+    container_name: ${MYSQL_CONTAINER_NAME}
+    restart: ${MYSQL_RESTART_STRATEGY}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_HOST: ${MYSQL_ROOT_HOST}
+      TZ: ${MYSQL_TIMEZONE}
+    ports:
+      - "${MYSQL_PORT}:3306"
+    volumes:
+      - ${MYSQL_DATA_PATH}:/var/lib/mysql
+      - ${MYSQL_INIT_SCRIPTS_PATH}:/docker-entrypoint-initdb.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=${MYSQL_TIMEZONE_OFFSET}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: ${HEALTHCHECK_INTERVAL}
+      timeout: ${HEALTHCHECK_TIMEOUT}
+      retries: ${HEALTHCHECK_RETRIES}
+      start_period: ${HEALTHCHECK_START_PERIOD}
+    networks:
+      - ${NETWORK_NAME}
+      
+networks:
+  ${NETWORK_NAME}:
+    driver: bridge

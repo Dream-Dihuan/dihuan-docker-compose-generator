@@ -1,0 +1,22 @@
+# MinIO 服务配置
+MINIO_SERVICE_NAME=dihuan-minio
+MINIO_CONTAINER_NAME=dihuan-minio
+MINIO_IMAGE_VERSION=RELEASE.2025-09-07T16-13-09Z-cpuv1
+MINIO_RESTART_STRATEGY=unless-stopped
+
+# 端口配置
+MINIO_API_PORT=9000
+MINIO_CONSOLE_PORT=9001
+
+# 用户认证
+MINIO_ROOT_USER=dihuanAdmin
+MINIO_ROOT_PASSWORD=dihuanAdmin
+
+# 时区
+MINIO_TIMEZONE=Asia/Shanghai
+
+# 数据卷路径
+MINIO_DATA_PATH=./test/data/minio
+
+# 网络配置
+MINIO_NETWORK_NAME=dihuan-network

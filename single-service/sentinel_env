@@ -1,0 +1,11 @@
+SENTINEL_SERVICE_NAME="dihuan-sentinel"
+SENTINEL_IMAGE_VERSION="1.8.6"
+SENTINEL_CONTAINER_NAME="dihuan-sentinel"
+SENTINEL_RESTART_STRATEGY="unless-stopped"
+SENTINEL_PORT="8858"
+
+SENTINEL_USERNAME="dihuan"
+SENTINEL_PASSWORD="dihuan"
+
+SENTINEL_DATA_PATH="./sentinel/logs"
+NETWORK_NAME=dihuan-online-judge-system-network

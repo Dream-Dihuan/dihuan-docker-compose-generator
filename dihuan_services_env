@@ -1,0 +1,181 @@
+# ===================================
+# 所有服务的统一环境变量配置
+# ===================================
+
+# ===================================
+# 网络配置
+# ===================================
+NETWORK_NAME=dihuan-online-judge-system-network
+
+# ===================================
+# MySQL 服务基本信息
+# ===================================
+MYSQL_SERVICE_NAME=dihuan-online-judge-system-mysql
+MYSQL_CONTAINER_NAME=dihuan-online-judge-system-mysql
+MYSQL_IMAGE_VERSION=8.0
+MYSQL_RESTART_STRATEGY=unless-stopped
+
+# ===================================
+# MySQL 数据库认证与配置
+# ===================================
+MYSQL_ROOT_PASSWORD=root
+MYSQL_USER=dihuan
+MYSQL_PASSWORD=dihuan
+MYSQL_DATABASE=dihuan_online_judge_system
+MYSQL_ROOT_HOST="'%'"
+
+# ===================================
+# MySQL 时区设置
+# ===================================
+MYSQL_TIMEZONE=Asia/Shanghai
+MYSQL_TIMEZONE_OFFSET=+8:00
+
+# ===================================
+# MySQL 端口与路径映射
+# ===================================
+MYSQL_PORT=3306
+MYSQL_DATA_PATH=./dihuanData/mysql/data
+MYSQL_INIT_SCRIPTS_PATH=./dihuanData/mysql/init-scripts
+
+# ===================================
+# MySQL 健康检查配置
+# ===================================
+HEALTHCHECK_INTERVAL=30s
+HEALTHCHECK_TIMEOUT=10s
+HEALTHCHECK_RETRIES=3
+HEALTHCHECK_START_PERIOD=40s
+
+# ===================================
+# MinIO 服务配置
+# ===================================
+MINIO_SERVICE_NAME=dihuan-online-judge-system-minio
+MINIO_CONTAINER_NAME=dihuan-online-judge-system-minio
+MINIO_IMAGE_VERSION=RELEASE.2025-09-07T16-13-09Z-cpuv1
+MINIO_RESTART_STRATEGY=unless-stopped
+
+# ===================================
+# MinIO 端口配置
+# ===================================
+MINIO_API_PORT=9000
+MINIO_CONSOLE_PORT=9001
+
+# ===================================
+# MinIO 用户认证
+# ===================================
+MINIO_ROOT_USER=dihuanAdmin
+MINIO_ROOT_PASSWORD=dihuanAdmin
+
+# ===================================
+# MinIO 时区
+# ===================================
+MINIO_TIMEZONE=Asia/Shanghai
+
+# ===================================
+# MinIO 数据卷路径
+# ===================================
+MINIO_DATA_PATH=./dihuanData/data/minio
+
+# ===================================
+# Redis 服务配置
+# ===================================
+REDIS_SERVICE_NAME=dihuan-online-judge-system-redis
+REDIS_IMAGE_VERSION=7.2-alpine
+REDIS_CONTAINER_NAME=dihuan-online-judge-system-redis
+REDIS_RESTART_STRATEGY=unless-stopped
+
+# ===================================
+# Redis 端口配置
+# ===================================
+REDIS_HOST_PORT=6379
+
+# ===================================
+# Redis 安全与持久化配置
+# ===================================
+REDIS_PASSWORD=dihuan
+REDIS_APPENDONLY=yes
+
+# ===================================
+# Redis 数据存储配置
+# ===================================
+REDIS_DATA_PATH=./dihuanData/redis/data
+
+# ===================================
+# RabbitMQ 服务基本信息
+# ===================================
+RABBITMQ_SERVICE_NAME=dihuan-online-judge-system-rabbitmq
+RABBITMQ_CONTAINER_NAME=dihuan-online-judge-system-rabbitmq
+RABBITMQ_IMAGE_VERSION=3.12-management
+RABBITMQ_RESTART_STRATEGY=unless-stopped
+RABBITMQ_HOSTNAME=rabbitmq-host
+
+# ===================================
+# RabbitMQ 认证信息
+# ===================================
+RABBITMQ_USERNAME=dihuan
+RABBITMQ_PASSWORD=dihuan
+
+# ===================================
+# RabbitMQ 端口配置
+# ===================================
+RABBITMQ_AMQP_PORT=5672
+RABBITMQ_MANAGEMENT_PORT=15672
+
+# ===================================
+# RabbitMQ 数据与日志路径
+# ===================================
+RABBITMQ_DATA_PATH=./dihuanData/rabbitmq/data
+RABBITMQ_LOGS_PATH=./dihuanData/rabbitmq/logs
+
+# ===================================
+# Nacos 服务配置
+# ===================================
+NACOS_SERVICE_NAME=dihuan-online-judge-system-nacos
+NACOS_IMAGE_VERSION=v2.3.2
+NACOS_CONTAINER_NAME=dihuan-online-judge-system-nacos
+NACOS_RESTART_STRATEGY=unless-stopped
+
+# ===================================
+# Nacos 运行模式配置
+# ===================================
+NACOS_MODE=standalone
+NACOS_AUTH_ENABLE=true
+
+# ===================================
+# Nacos 认证配置
+# ===================================
+NACOS_AUTH_TOKEN=ZGlodWFuX29ubGluZV9qdWRnZV9zeXN0ZW1fYXV0aF9wYXNzd29yZA==
+NACOS_AUTH_IDENTITY_KEY=dihuan
+NACOS_AUTH_IDENTITY_VALUE=dihuan
+
+# ===================================
+# Nacos 端口配置
+# ===================================
+NACOS_HTTP_PORT=8848
+NACOS_GRPC_PORT=9848
+
+# ===================================
+# Nacos 数据路径配置
+# ===================================
+NACOS_CONF_PATH=./dihuanData/nacos/conf
+NACOS_DATA_PATH=./dihuanData/nacos/data
+NACOS_LOGS_PATH=./dihuanData/nacos/logs
+
+# ===================================
+# Sentinel 服务配置
+# ===================================
+SENTINEL_SERVICE_NAME=dihuan-online-judge-system-sentinel
+SENTINEL_IMAGE_VERSION=1.8.6
+SENTINEL_CONTAINER_NAME=dihuan-online-judge-system-sentinel
+SENTINEL_RESTART_STRATEGY=unless-stopped
+SENTINEL_PORT=8858
+
+# ===================================
+# Sentinel 认证信息
+# ===================================
+SENTINEL_USERNAME=dihuan
+SENTINEL_PASSWORD=dihuan
+
+# ===================================
+# Sentinel 数据路径
+# ===================================
+SENTINEL_DATA_PATH=./dihuanData/sentinel/logs

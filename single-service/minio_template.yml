@@ -1,0 +1,27 @@
+# minio_template.yml
+# 由 ${MINIO_SERVICE_NAME} 模板生成
+# 请勿手动修改
+
+version: '3.8'
+
+services:
+  ${MINIO_SERVICE_NAME}:
+    image: minio/minio:${MINIO_IMAGE_VERSION}
+    container_name: ${MINIO_CONTAINER_NAME}
+    restart: ${MINIO_RESTART_STRATEGY}
+    ports:
+      - "${MINIO_API_PORT}:9000"
+      - "${MINIO_CONSOLE_PORT}:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      TZ: ${MINIO_TIMEZONE}
+    volumes:
+      - "${MINIO_DATA_PATH}:/data"
+    command: server --console-address ":9001" /data
+    networks:
+      - ${MINIO_NETWORK_NAME}
+
+networks:
+  ${MINIO_NETWORK_NAME}:
+    driver: bridge

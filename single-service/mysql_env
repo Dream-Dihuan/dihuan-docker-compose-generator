@@ -1,0 +1,42 @@
+# ===================================
+# MySQL 服务基本信息
+# ===================================
+MYSQL_SERVICE_NAME=dihuan-online-judge-system-mysql
+MYSQL_CONTAINER_NAME=dihuan-online-judge-system-mysql
+MYSQL_IMAGE_VERSION=8.0
+MYSQL_RESTART_STRATEGY=unless-stopped
+
+# ===================================
+# 数据库认证与配置
+# ===================================
+MYSQL_ROOT_PASSWORD=root
+MYSQL_USER=dihuan
+MYSQL_PASSWORD=dihuan
+MYSQL_DATABASE=dihuan_online_judge_system
+MYSQL_ROOT_HOST="'%'"
+
+# ===================================
+# 时区设置
+# ===================================
+MYSQL_TIMEZONE=Asia/Shanghai
+MYSQL_TIMEZONE_OFFSET=+8:00
+
+# ===================================
+# 端口与路径映射
+# ===================================
+MYSQL_PORT=3306
+MYSQL_DATA_PATH=./mysql/data
+MYSQL_INIT_SCRIPTS_PATH=./mysql/init-scripts
+
+# ===================================
+# 健康检查配置
+# ===================================
+HEALTHCHECK_INTERVAL=30s
+HEALTHCHECK_TIMEOUT=10s
+HEALTHCHECK_RETRIES=3
+HEALTHCHECK_START_PERIOD=40s
+
+# ===================================
+# 网络配置
+# ===================================
+NETWORK_NAME=dihuan-online-judge-system-network

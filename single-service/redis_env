@@ -1,0 +1,18 @@
+# Redis 服务配置
+REDIS_SERVICE_NAME="redis"
+REDIS_IMAGE_VERSION="7.2-alpine"
+REDIS_CONTAINER_NAME="redis_server"
+REDIS_RESTART_STRATEGY="unless-stopped"
+
+# 端口配置
+REDIS_HOST_PORT="6379"
+
+# 安全与持久化配置
+REDIS_PASSWORD="dihuan"
+REDIS_APPENDONLY="yes"
+
+# 数据存储配置
+REDIS_DATA_PATH="./redis/data"
+
+# 网络配置
+NETWORK_NAME="dihuan-online-judge-system-network"

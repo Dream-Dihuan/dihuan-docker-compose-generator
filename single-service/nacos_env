@@ -1,0 +1,26 @@
+# Nacos 服务配置
+NACOS_SERVICE_NAME=nacos
+NACOS_IMAGE_VERSION=v2.3.2
+NACOS_CONTAINER_NAME=nacos
+NACOS_RESTART_STRATEGY=always
+
+# Nacos 运行模式配置
+NACOS_MODE=standalone
+NACOS_AUTH_ENABLE=true
+
+# Nacos 认证配置
+NACOS_AUTH_TOKEN=ZGlodWFuX29ubGluZV9qdWRnZV9zeXN0ZW1fYXV0aF9wYXNzd29yZA==
+NACOS_AUTH_IDENTITY_KEY=dihuan
+NACOS_AUTH_IDENTITY_VALUE=dihuan
+
+# Nacos 端口配置
+NACOS_HTTP_PORT=8848
+NACOS_GRPC_PORT=9848
+
+# Nacos 数据路径配置
+NACOS_CONF_PATH=./nacos/conf
+NACOS_DATA_PATH=./nacos/data
+NACOS_LOGS_PATH=./nacos/logs
+
+# 网络配置
+NACOS_NETWORK_NAME=dihuan-online-judge-system-network

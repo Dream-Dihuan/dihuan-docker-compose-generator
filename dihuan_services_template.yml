@@ -1,0 +1,127 @@
+# all_services_template.yml
+# 由模板生成的包含所有服务的docker-compose文件
+# 请勿手动修改
+
+version: '3.8'
+
+services:
+  ${MYSQL_SERVICE_NAME}:
+    image: mysql:${MYSQL_IMAGE_VERSION}
+    container_name: ${MYSQL_CONTAINER_NAME}
+    restart: ${MYSQL_RESTART_STRATEGY}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_HOST: ${MYSQL_ROOT_HOST}
+      TZ: ${MYSQL_TIMEZONE}
+    ports:
+      - "${MYSQL_PORT}:3306"
+    volumes:
+      - ${MYSQL_DATA_PATH}:/var/lib/mysql
+      - ${MYSQL_INIT_SCRIPTS_PATH}:/docker-entrypoint-initdb.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=${MYSQL_TIMEZONE_OFFSET}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: ${HEALTHCHECK_INTERVAL}
+      timeout: ${HEALTHCHECK_TIMEOUT}
+      retries: ${HEALTHCHECK_RETRIES}
+      start_period: ${HEALTHCHECK_START_PERIOD}
+    networks:
+      - ${NETWORK_NAME}
+      
+  ${MINIO_SERVICE_NAME}:
+    image: minio/minio:${MINIO_IMAGE_VERSION}
+    container_name: ${MINIO_CONTAINER_NAME}
+    restart: ${MINIO_RESTART_STRATEGY}
+    ports:
+      - "${MINIO_API_PORT}:9000"
+      - "${MINIO_CONSOLE_PORT}:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      TZ: ${MINIO_TIMEZONE}
+    volumes:
+      - "${MINIO_DATA_PATH}:/data"
+    command: server --console-address ":9001" /data
+    networks:
+      - ${NETWORK_NAME}
+
+  ${REDIS_SERVICE_NAME}:
+    image: redis:${REDIS_IMAGE_VERSION}
+    container_name: ${REDIS_CONTAINER_NAME}
+    restart: ${REDIS_RESTART_STRATEGY}
+    ports:
+      - "${REDIS_HOST_PORT}:6379"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command: >
+      sh -c 'exec redis-server
+      --requirepass ${REDIS_PASSWORD}
+      --appendonly ${REDIS_APPENDONLY}'
+    volumes:
+      - ${REDIS_DATA_PATH}:/data
+    networks:
+      - ${NETWORK_NAME}
+
+  ${RABBITMQ_SERVICE_NAME}:
+    image: rabbitmq:${RABBITMQ_IMAGE_VERSION}
+    container_name: ${RABBITMQ_CONTAINER_NAME}
+    hostname: ${RABBITMQ_HOSTNAME}
+    restart: ${RABBITMQ_RESTART_STRATEGY}
+    ports:
+      - "${RABBITMQ_AMQP_PORT}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - ${RABBITMQ_DATA_PATH}:/var/lib/rabbitmq
+      - ${RABBITMQ_LOGS_PATH}:/var/log/rabbitmq
+    networks:
+      - ${NETWORK_NAME}
+
+  ${NACOS_SERVICE_NAME}:
+    image: nacos/nacos-server:${NACOS_IMAGE_VERSION}
+    container_name: ${NACOS_CONTAINER_NAME}
+    restart: ${NACOS_RESTART_STRATEGY}
+    environment:
+      MODE: ${NACOS_MODE}
+      NACOS_AUTH_ENABLE: ${NACOS_AUTH_ENABLE}
+      NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN}
+      NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY}
+      NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE}
+      # 添加 JVM 参数，避免使用外部日志配置
+      JVM_FLAGS: "-Dlogging.config=classpath:nacos-logback.xml"
+    ports:
+      - "${NACOS_HTTP_PORT}:8848"
+      - "${NACOS_GRPC_PORT}:9848"
+    volumes:
+      # 只挂载数据目录，不挂载配置目录
+      - ${NACOS_DATA_PATH}:/home/nacos/data
+      - ${NACOS_LOGS_PATH}:/home/nacos/logs
+    networks:
+      - ${NETWORK_NAME}
+
+  ${SENTINEL_SERVICE_NAME}:
+    image: bladex/sentinel-dashboard:${SENTINEL_IMAGE_VERSION}
+    container_name: ${SENTINEL_CONTAINER_NAME}
+    restart: ${SENTINEL_RESTART_STRATEGY}
+    ports:
+      - "${SENTINEL_PORT}:8858"
+    environment:
+      - JAVA_OPTS=-Dserver.port=8858 -Dcsp.sentinel.dashboard.server=localhost:8858
+      - AUTH_USERNAME=${SENTINEL_USERNAME}
+      - AUTH_PASSWORD=${SENTINEL_PASSWORD}
+    volumes:
+      - ${SENTINEL_DATA_PATH}:/root/logs/csp
+    networks:
+      - ${NETWORK_NAME}
+
+networks:
+  ${NETWORK_NAME}:
+    driver: bridge
